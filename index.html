@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Joy ❤️</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body {
+margin:0;
+min-height:100vh;
+background:linear-gradient(#020617,#35164d);
+color:white;
+font-family:Georgia,serif;
+text-align:center;
+overflow-x:hidden;
+}
+
+.stars {
+position:fixed;
+inset:0;
+background-image:radial-gradient(white 1px, transparent 1px);
+background-size:35px 35px;
+opacity:.5;
+}
+
+.container {
+position:relative;
+padding:40px 25px;
+}
+
+h1 {
+color:#ffd700;
+font-size:36px;
+text-shadow:0 0 20px #ffd700;
+}
+
+.gold {
+color:#ffd700;
+}
+
+.heart {
+font-size:90px;
+cursor:pointer;
+animation:pulse 1.5s infinite;
+}
+
+@keyframespulse {
+50% {
+transform:scale(1.2);
+}
+}
+
+button {
+background:#ffd700;
+border:none;
+padding:15px 30px;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+}
+
+.letter {
+background:rgba(255,255,255,.12);
+padding:25px;
+border-radius:25px;
+line-height:1.8;
+margin-top:30px;
+backdrop-filter:blur(5px);
+}
+
+.hidden {
+display:none;
+}
+
+.footer {
+margin-top:50px;
+font-size:22px;
+color:#ffd700;
+}
+
+.petals {
+position:fixed;
+top:-20px;
+font-size:25px;
+animation:fall 8s linear infinite;
+z-index:5;
+}
+
+@keyframesfall {
+
+from {
+transform:translateY(-10vh) rotate(0deg);
+}
+
+to {
+transform:translateY(110vh) rotate(360deg);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<div id="lock">
+
+<h1>🔒 For Joy Only ❤️</h1>
+
+<p>
+A little surprise made with love from Donell
+</p>
+
+<button onclick="unlock()">
+Open ❤️
+</button>
+
+</div>
+
+<div id="main" style="display:none;">
+
+<div class="heart" onclick="openLetter()">
+❤️
+</div>
+
+<h1>
+For <span class="gold">Joy</span> ❤️
+</h1>
+
+<p>
+Tap the heart to begin
+</p>
+
+<button onclick="playMusic()">
+🎵 Play Music
+</button>
+
+<div id="letter" class="letter hidden">
+
+<h2>
+Happy National Girlfriend's Day ❤️
+</h2>
+
+<p>
+My beautiful Joy,
+</p>
+
+<p>
+Today I just want you to know how grateful I am to have you in my life.
+Thank you for your kindness, your patience, your smile, and the happiness you bring me.
+</p>
+
+<p>
+Every conversation and every moment we share means more to me than words can explain.
+I look forward to creating more memories, growing together, and walking through life side by side.
+</p>
+
+<p>
+We don't have a picture together yet, and that's okay.
+One day we will come back here and replace these stars with our first photo together.
+Until then, this page is a reminder of how special you are to me.
+</p>
+
+<p>
+
+"Love is patient, love is kind..."
+
+<br>
+
+<strong>
+1 Corinthians 13:4-7
+</strong>
+
+</p>
+
+</div>
+
+<div class="footer">
+
+Thank you for choosing me ❤️
+
+<br><br>
+
+Forever yours,
+
+<br>
+
+Donell 🤍
+
+</div>
+
+</div>
+
+</div>
+
+<audio id="music">
+ <source src="Luke Combs - Beautiful Crazy [Wnmfu_V5qio].mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let taps = 0;
+
+function unlock(){
+
+document.getElementById("lock").style.display="none";
+
+document.getElementById("main").style.display="block";
+
+}
+
+function openLetter(){
+
+document.getElementById("letter").classList.remove("hidden");
+
+taps++;
+
+if(taps === 7){
+
+alert("❤️ Secret message: Thank you for making my world brighter. I love you, Joy ❤️");
+
+}
+
+}
+
+function playMusic(){
+
+document.getElementById("music").play();
+
+}
+
+setInterval(function(){
+
+let petal=document.createElement("div");
+
+petal.className="petals";
+
+petal.innerHTML="🌹";
+
+petal.style.left=Math.random()*100+"%";
+
+document.body.appendChild(petal);
+
+setTimeout(function(){
+
+petal.remove();
+
+},8000);
+
+},500);
+
+</script>
+
+</body>
+  </html>
